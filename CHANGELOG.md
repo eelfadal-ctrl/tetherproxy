@@ -5,13 +5,10 @@ All notable changes to this project are recorded here. The format follows [Keep 
 ## [1.0.1] - 2026-12-16
 
 ### Changed
-- Gateway detection rejects `0.0.0.0`, loopback, link-local, multicast and broadcast addresses, and prefers an adapter that has its own IPv4 address. This fixes a wrong proxy address on machines where the first reported gateway was `0.0.0.0`.
-- The Server field holds only the host; the port stays in its own field. A saved address containing a port is cleaned on startup.
-- Releases are now built by GitHub Actions, so the binaries are reproducible from the source in the repository.
+- Releases are now built by GitHub Actions from the source in this repository, so the binaries are reproducible and provably match the code. The built executables are no longer committed to the repo.
 
 ### Added
-- Copy address button, Contact the developer button and an About box.
-- Code signing policy and uninstall sections.
+- Code signing policy and uninstall sections in the README.
 
 ## [1.0.0] - 2026-12-15
 
@@ -23,3 +20,8 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Contact-the-developer link and an About box.
 - Settings remembered in `%APPDATA%\TetherProxy\settings.ini`.
 - x64 and x86 builds, MIT license, GitHub Actions build workflow.
+
+### Fixed
+
+- Gateway detection rejects `0.0.0.0`, loopback, link-local, multicast and broadcast addresses, and prefers an adapter that has its own IPv4 address. Without this, some machines produced a proxy address of `0.0.0.0:8080`.
+- The Server field holds only the host, with the port in its own field, and a saved address containing a port is cleaned on startup.
