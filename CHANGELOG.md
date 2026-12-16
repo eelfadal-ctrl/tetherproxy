@@ -2,6 +2,11 @@
 
 All notable changes to this project are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-16
+
+### Changed
+- Renamed the project from TetherProxy to TetherVPN, so the name says what it does: share your phone's VPN with your PC. The executable is now `TetherVPN.exe` and settings live in `%APPDATA%\TetherVPN`.
+
 ## [1.0.1] - 2026-12-16
 
 ### Changed
@@ -18,7 +23,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Port field, bypass list (`ProxyOverride`) and a connection test.
 - Copy address to clipboard.
 - Contact-the-developer link and an About box.
-- Settings remembered in `%APPDATA%\TetherProxy\settings.ini`.
+- Settings remembered in `%APPDATA%\TetherVPN\settings.ini`.
 - x64 and x86 builds, MIT license, GitHub Actions build workflow.
 
 ### Fixed

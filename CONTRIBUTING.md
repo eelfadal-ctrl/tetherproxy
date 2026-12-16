@@ -25,5 +25,5 @@ sudo apt install gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 binutils-mingw-w64
 ## Pull requests
 
 - Keep the program a single small Win32 binary with no runtime dependency. That constraint is the point.
-- Do not add anything that phones home, collects telemetry, or writes outside `HKCU` and `%APPDATA%\TetherProxy`.
+- Do not add anything that phones home, collects telemetry, or writes outside `HKCU` and `%APPDATA%\TetherVPN`.
 - Match the existing style: plain C, no external libraries beyond what Windows ships.

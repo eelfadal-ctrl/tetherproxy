@@ -1,10 +1,10 @@
-# TetherProxy
+# TetherVPN
 
 **Share your phone's VPN with your Windows PC, in one click.**
 
 You tether your phone, the phone is running a VPN or tunnel (v2rayNG, Clash Meta, FlClash, Every Proxy and similar), and the PC gets internet. But the PC does not get the tunnel: Windows keeps sending its traffic straight out over the tethered connection, unencrypted and unrouted, while everything on the phone goes through the VPN. The proxy your phone exposes on the local network is the way across, and pointing Windows at it by hand, then undoing it afterwards, is the annoying part.
 
-TetherProxy does exactly that one job. It finds the phone on the network by itself, writes the proxy into Windows, and one press takes it back out.
+TetherVPN does exactly that one job. It finds the phone on the network by itself, writes the proxy into Windows, and one press takes it back out.
 
 Who it is for:
 
@@ -12,7 +12,7 @@ Who it is for:
 - anyone whose internet arrives through a router or box that serves a proxy on port 8080,
 - anyone who toggles the Windows proxy often enough to be tired of the Settings app.
 
-![TetherProxy](docs/screenshot.png)
+![TetherVPN](docs/screenshot.png)
 
 ## What it does
 
@@ -23,11 +23,11 @@ Who it is for:
 - **Bypass list** writes `ProxyOverride` (default `<local>`, semicolon separated).
 - **Test connection** checks that traffic actually gets through before you rely on it.
 - **Copy address** puts the current proxy address on the clipboard.
-- Remembers your settings in `%APPDATA%\TetherProxy\settings.ini`.
+- Remembers your settings in `%APPDATA%\TetherVPN\settings.ini`.
 
 ## How to set it up (phone to PC)
 
-The PC needs an address and a port. The address is the phone's IP on the shared connection, and when you tether, that phone **is** the PC's default gateway, which is why TetherProxy can find it on its own. What you have to arrange on the phone is the proxy server itself.
+The PC needs an address and a port. The address is the phone's IP on the shared connection, and when you tether, that phone **is** the PC's default gateway, which is why TetherVPN can find it on its own. What you have to arrange on the phone is the proxy server itself.
 
 ![Setup](docs/setup.png)
 
@@ -45,11 +45,11 @@ The PC needs an address and a port. The address is the phone's IP on the shared 
 
 ### No LAN switch in your app? Use Every Proxy
 
-Many tunnel apps cannot share at all. [HTTP Injector](https://play.google.com/store/apps/details?id=com.evozi.injector) and HTTP Custom, for example, share through *Tethering tools, Hotshare*, which starts the phone's own hotspot instead of serving a proxy on a port, so TetherProxy has nothing to point Windows at.
+Many tunnel apps cannot share at all. [HTTP Injector](https://play.google.com/store/apps/details?id=com.evozi.injector) and HTTP Custom, for example, share through *Tethering tools, Hotshare*, which starts the phone's own hotspot instead of serving a proxy on a port, so TetherVPN has nothing to point Windows at.
 
 In that case, install [Every Proxy](https://play.google.com/store/apps/details?id=com.gorillasoftware.everyproxy) next to your VPN and switch on *HTTP Proxy* in its *Server* tab. Every Proxy runs as an ordinary app on the phone, so its own traffic goes through the VPN like everything else on the device, and it hands the PC a normal HTTP proxy on the local network. For most people this is the simplest route: it works with any tunnel app, and it does not depend on whether that app has a LAN switch.
 
-If Every Proxy says **"Port 8080 is not available"**, something else on the phone already owns that port. Either your VPN can share on its own (use it directly instead), or give Every Proxy a different port and enter that same port in TetherProxy.
+If Every Proxy says **"Port 8080 is not available"**, something else on the phone already owns that port. Either your VPN can share on its own (use it directly instead), or give Every Proxy a different port and enter that same port in TetherVPN.
 
 ### 2. Connect the phone to the PC
 
@@ -57,7 +57,7 @@ USB tethering or the phone's hotspot, either is fine.
 
 ### 3. Point Windows at it
 
-Open TetherProxy, leave **Source** on *Router gateway*, set **Port** to the port from step 1, and press **Turn proxy on**. The window fills in the address it used, so you can see exactly what the PC is pointed at. Press **Test connection** if you want to be sure traffic is flowing.
+Open TetherVPN, leave **Source** on *Router gateway*, set **Port** to the port from step 1, and press **Turn proxy on**. The window fills in the address it used, so you can see exactly what the PC is pointed at. Press **Test connection** if you want to be sure traffic is flowing.
 
 ## How it works
 
@@ -87,7 +87,7 @@ Windows 10 or 11. No runtime, no installer, no .NET, no PowerShell. Two builds: 
 
 ## Install
 
-Download `TetherProxy-x64.exe` (or `-x86`) from [Releases](../../releases) and run it. That's the whole install.
+Download `TetherVPN-x64.exe` (or `-x86`) from [Releases](../../releases) and run it. That's the whole install.
 
 The binaries are not code-signed yet, so Windows SmartScreen will show a "Windows protected your PC" prompt on first run: **More info → Run anyway**. If Windows marks the file as coming from another computer, right-click → Properties → Unblock.
 
@@ -104,8 +104,8 @@ Any mingw-w64 cross compiler works. On Linux:
 ```sh
 sudo apt install gcc-mingw-w64-x86-64 binutils-mingw-w64-x86-64
 x86_64-w64-mingw32-windres res.rc -O coff -o res.o
-x86_64-w64-mingw32-gcc -O2 -s -municode -mwindows tetherproxy.c res.o \
-  -o TetherProxy.exe -lwininet -liphlpapi -ladvapi32 -lcomctl32 -lgdi32 -luser32 -lshell32
+x86_64-w64-mingw32-gcc -O2 -s -municode -mwindows tethervpn.c res.o \
+  -o TetherVPN.exe -lwininet -liphlpapi -ladvapi32 -lcomctl32 -lgdi32 -luser32 -lshell32
 ```
 
 Or use `./build.sh`, which builds both architectures if both toolchains are present. The GitHub Actions workflow builds both on every tag.
@@ -128,12 +128,12 @@ This program will not transfer any information to other networked systems unless
 
 ## Uninstall
 
-Delete `TetherProxy.exe`. That is the whole program.
+Delete `TetherVPN.exe`. That is the whole program.
 
-To leave Windows exactly as it was, open TetherProxy and press **Turn proxy off** first, then delete:
+To leave Windows exactly as it was, open TetherVPN and press **Turn proxy off** first, then delete:
 
 - the exe,
-- `%APPDATA%\TetherProxy`, which only holds your saved settings.
+- `%APPDATA%\TetherVPN`, which only holds your saved settings.
 
 ## Contributing
 
