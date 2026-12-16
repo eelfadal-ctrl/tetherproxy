@@ -116,6 +116,25 @@ Or use `./build.sh`, which builds both architectures if both toolchains are pres
 - A wrong proxy address will cut your internet until you press the button again. That is what the button is for.
 - It only changes settings for the current user, so it never needs admin rights and cannot break another account.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- Committer and reviewer: the project maintainer (GitHub [@eelfadal-ctrl](https://github.com/eelfadal-ctrl)).
+- Approver: the project maintainer.
+- Releases are built from source by the GitHub Actions workflow in this repository, never uploaded from a local machine.
+
+This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it. The one exception is the **Test connection** button, which the user presses deliberately: it fetches `http://www.msftconnecttest.com/connecttest.txt` through the proxy to confirm the connection works. Nothing is sent, nothing is stored, and no other request is made. The **Contact the developer** button opens a Telegram chat in your browser, only when pressed.
+
+## Uninstall
+
+Delete `TetherProxy.exe`. That is the whole program.
+
+To leave Windows exactly as it was, open TetherProxy and press **Turn proxy off** first, then delete:
+
+- the exe,
+- `%APPDATA%\TetherProxy`, which only holds your saved settings.
+
 ## Contributing
 
 Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Version history is in [CHANGELOG.md](CHANGELOG.md).
