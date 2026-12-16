@@ -11,7 +11,7 @@
 
 #define REGPATH L"Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings"
 #define APPNAME L"TetherProxy"
-#define APPVERSION L"1.0.0"
+#define APPVERSION L"1.0.1"
 #define TELEGRAM_URL L"https://t.me/fatmi24"
 #define WM_APP_HOVER (WM_APP + 1)
 
